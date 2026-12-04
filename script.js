@@ -25,7 +25,8 @@ const JINGLES = [
 
 const ANUNCIOS = [
   "assets/musicas/anuncios/01.mp3",
-  "assets/musicas/anuncios/02.mp3"
+  "assets/musicas/anuncios/02.mp3",
+  "assets/musicas/anuncios/03.mp3"
 ];
 
 const PLAYLISTS = {
