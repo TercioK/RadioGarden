@@ -54,7 +54,8 @@ const PLAYLISTS = {
     "assets/musicas/tarde/06.mp3",
     "assets/musicas/tarde/07.mp3",
     "assets/musicas/tarde/08.mp3",
-    "assets/musicas/tarde/09.mp3"
+    "assets/musicas/tarde/09.mp3",
+    "assets/musicas/tarde/10.mp3"
   ],
   noite: [
     "assets/musicas/noite/01.mp3",
