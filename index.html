@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NationWars: Krieg Radio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Courier+Prime:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="radio-viewport" data-period="tarde">
+    <div class="radio-grille"></div>
+    <div class="radio-warmth"></div>
+    <div class="radio-vignette"></div>
+    <div class="radio-static-sweep"></div>
+
+    <div class="external-station-header">
+      <img class="station-logo" src="assets/video/icone.png" alt="Logotipo da estação">
+      <img class="station-logo" src="assets/video/iconeradio.png" alt="Ícone da rádio">
+    </div>
+
+    <div class="radio-stage">
+      <header class="dial-hud">
+        <div class="dial-top-row">
+          <span class="live-badge">
+            <span class="live-dot"></span>
+            AO VIVO
+          </span>
+          <span class="band-tag" id="freq-readout">AM • 740 kHz • MANHÃ</span>
+        </div>
+
+        <div class="dial-divider"></div>
+
+        <div class="tuner-section">
+          <div class="tuner-track-wrap">
+            <div class="tuner-needle" id="tuner-needle"></div>
+            <div class="dial-ticks" aria-hidden="true"></div>
+            <div class="dial-scale" aria-hidden="true">
+              <span>550</span>
+              <span>650</span>
+              <span>750</span>
+              <span>900</span>
+              <span>1100</span>
+              <span>1400</span>
+            </div>
+          </div>
+
+          <div class="tuner-control">
+            <label for="tuner-slider">SINTONIA</label>
+            <input type="range" id="tuner-slider" min="550" max="1400" step="5" value="740">
+            <span class="signal-status" id="signal-status">SINAL FIRME</span>
+          </div>
+        </div>
+      </header>
+
+      <footer class="radio-controls">
+        <button id="btn-power" class="radio-btn">▶ SINTONIZAR</button>
+
+        <div class="volume-box">
+          <label for="volume-slider">VOLUME</label>
+          <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.8">
+        </div>
+
+        <div class="listeners-box" title="Ouvintes conectados na estação">
+          <span class="listeners-label">OUVINTES</span>
+          <span class="listeners-count" id="listeners-count">1</span>
+        </div>
+      </footer>
+    </div>
+
+    <footer class="site-footer">
+      © 2026 NationWars
+    </footer>
+  </main>
+
+  <audio id="radio-audio" src="assets/loops/radioLoop.mp3" preload="metadata" loop></audio>
+  <audio id="music-audio" preload="metadata"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
