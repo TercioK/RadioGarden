@@ -84,6 +84,7 @@ let isPlayingAd = false;
 let isPlayingJingle = false;
 let initialSeekDoneForCurrentTrack = false;
 let isAdvancingTrack = false;
+let musicLoadToken = 0;
 
 const trackDurationsCache = new Map();
 const cycleOrderCache = new Map();
@@ -489,8 +490,42 @@ function seekMusicToOffset(offsetSec) {
   return true;
 }
 
+function playMusicSafely(src, token) {
+  if (!autoplayOrPlayingCheck()) return;
+
+  const playPromise = musicAudio.play();
+  if (playPromise && typeof playPromise.catch === "function") {
+    playPromise.catch((err) => {
+      if (token !== musicLoadToken || (err && err.name === "AbortError")) {
+        return;
+      }
+      console.warn("Não foi possível reproduzir o áudio:", src, err);
+    });
+  }
+}
+
+function autoplayOrPlayingCheck() {
+  return Boolean(isPlaying && currentTrackSrc && !musicAudio.paused);
+}
+
+function triggerMusicPlay(src, token) {
+  if (!isPlaying || !currentTrackSrc || token !== musicLoadToken) return;
+  if (!musicAudio.paused) return;
+
+  const playPromise = musicAudio.play();
+  if (playPromise && typeof playPromise.catch === "function") {
+    playPromise.catch((err) => {
+      if (token !== musicLoadToken || (err && err.name === "AbortError")) {
+        return;
+      }
+      console.warn("Não foi possível reproduzir o áudio:", src, err);
+    });
+  }
+}
+
 function loadTrack(src, startOffsetSec = 0, autoplay = false, options = {}) {
   const { isAd = false, isJingle = false } = options;
+  const token = ++musicLoadToken;
 
   if (!src) {
     currentTrackSrc = "";
@@ -513,10 +548,8 @@ function loadTrack(src, startOffsetSec = 0, autoplay = false, options = {}) {
   if (sameSrcAlreadyLoaded) {
     initialSeekDoneForCurrentTrack = seekMusicToOffset(startOffsetSec);
     updateAudioMix();
-    if (autoplay && isPlaying && musicAudio.paused) {
-      musicAudio.play().catch((err) => {
-        console.warn("Não foi possível reproduzir o áudio:", src, err);
-      });
+    if (autoplay && isPlaying) {
+      triggerMusicPlay(src, token);
     }
     return;
   }
@@ -527,9 +560,7 @@ function loadTrack(src, startOffsetSec = 0, autoplay = false, options = {}) {
   updateAudioMix();
 
   if (autoplay && isPlaying) {
-    musicAudio.play().catch((err) => {
-      console.warn("Não foi possível reproduzir o áudio:", src, err);
-    });
+    triggerMusicPlay(src, token);
   }
 }
 
@@ -556,7 +587,7 @@ function syncToLiveClock(forceSeek = false) {
     }
     updateAudioMix();
     if (isPlaying && musicAudio.paused) {
-      musicAudio.play().catch(() => {});
+      triggerMusicPlay(live.trackSrc, musicLoadToken);
     }
   } else {
     loadTrack(live.trackSrc, live.offsetSec, isPlaying, {
@@ -612,7 +643,10 @@ radioLoopAudio.addEventListener("ended", () => {
   } else {
     radioLoopAudio.currentTime = 0;
   }
-  radioLoopAudio.play().catch((err) => console.warn("Erro ao reiniciar loop:", err));
+  radioLoopAudio.play().catch((err) => {
+    if (err && err.name === "AbortError") return;
+    console.warn("Erro ao reiniciar loop:", err);
+  });
 });
 
 musicAudio.addEventListener("loadedmetadata", () => {
@@ -672,8 +706,16 @@ function startSyncedRadio() {
 
   syncToLiveClock(true);
 
+  const tokenAtStart = musicLoadToken;
   const playLoopPromise = radioLoopAudio.play();
-  const playMusicPromise = currentTrackSrc ? musicAudio.play() : Promise.resolve();
+  const playMusicPromise = currentTrackSrc
+    ? musicAudio.play().catch((err) => {
+        if (tokenAtStart !== musicLoadToken || (err && err.name === "AbortError")) {
+          return Promise.resolve();
+        }
+        return Promise.reject(err);
+      })
+    : Promise.resolve();
 
   Promise.allSettled([playLoopPromise, playMusicPromise]).then(([loopRes]) => {
     if (loopRes.status !== "fulfilled") {
@@ -686,6 +728,7 @@ function startSyncedRadio() {
 }
 
 function stopRadio() {
+  musicLoadToken += 1;
   radioLoopAudio.pause();
   musicAudio.pause();
   isPlaying = false;
