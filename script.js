@@ -18,7 +18,6 @@ const FALLBACK_AD_DURATION_SECONDS = 25;
 const FALLBACK_JINGLE_DURATION_SECONDS = 12;
 const MIN_SONGS_BEFORE_AD = 2;
 const MAX_SONGS_BEFORE_AD = 5;
-const AUDIO_BASE_URL = "https://ia600506.us.archive.org/25/items/04_20261204_20261204";
 
 const JINGLES = [
   "assets/musicas/jingles/JingleRadio.mp3"
@@ -32,42 +31,41 @@ const ANUNCIOS = [
 const PLAYLISTS = {
   madrugada: [],
   manha: [
-    `${AUDIO_BASE_URL}/musicas/manha/01.mp3`,
-    `${AUDIO_BASE_URL}/musicas/manha/02.mp3`,
-    `${AUDIO_BASE_URL}/musicas/manha/03.mp3`,
-    `${AUDIO_BASE_URL}/musicas/manha/04.mp3`,
-    `${AUDIO_BASE_URL}/musicas/manha/05.mp3`,
-    `${AUDIO_BASE_URL}/musicas/manha/06.mp3`,
-    `${AUDIO_BASE_URL}/musicas/manha/07.mp3`,
-    `${AUDIO_BASE_URL}/musicas/manha/08.mp3`,
-    `${AUDIO_BASE_URL}/musicas/manha/09.mp3`,
-    `${AUDIO_BASE_URL}/musicas/manha/10.mp3`,
-    `${AUDIO_BASE_URL}/musicas/manha/11.mp3`,
-    `${AUDIO_BASE_URL}/musicas/manha/12.mp3`
+    "assets/musicas/manha/01.mp3",
+    "assets/musicas/manha/02.mp3",
+    "assets/musicas/manha/03.mp3",
+    "assets/musicas/manha/04.mp3",
+    "assets/musicas/manha/05.mp3",
+    "assets/musicas/manha/06.mp3",
+    "assets/musicas/manha/07.mp3",
+    "assets/musicas/manha/08.mp3",
+    "assets/musicas/manha/09.mp3",
+    "assets/musicas/manha/10.mp3",
+    "assets/musicas/manha/11.mp3",
+    "assets/musicas/manha/12.mp3"
   ],
   tarde: [
-    `${AUDIO_BASE_URL}/musicas/tarde/01.mp3`,
-    `${AUDIO_BASE_URL}/musicas/tarde/02.mp3`,
-    `${AUDIO_BASE_URL}/musicas/tarde/03.mp3`,
-    `${AUDIO_BASE_URL}/musicas/tarde/04.mp3`,
-    `${AUDIO_BASE_URL}/musicas/tarde/05.mp3`,
-    `${AUDIO_BASE_URL}/musicas/tarde/06.mp3`,
-    `${AUDIO_BASE_URL}/musicas/tarde/07.mp3`,
-    `${AUDIO_BASE_URL}/musicas/tarde/08.mp3`,
-    `${AUDIO_BASE_URL}/musicas/tarde/09.mp3`
+    "assets/musicas/tarde/01.mp3",
+    "assets/musicas/tarde/02.mp3",
+    "assets/musicas/tarde/03.mp3",
+    "assets/musicas/tarde/04.mp3",
+    "assets/musicas/tarde/05.mp3",
+    "assets/musicas/tarde/06.mp3",
+    "assets/musicas/tarde/07.mp3",
+    "assets/musicas/tarde/08.mp3",
+    "assets/musicas/tarde/09.mp3"
   ],
   noite: [
-    `${AUDIO_BASE_URL}/musicas/noite/01.mp3`,
-    `${AUDIO_BASE_URL}/musicas/noite/02.mp3`,
-    `${AUDIO_BASE_URL}/musicas/noite/03.mp3`,
-    `${AUDIO_BASE_URL}/musicas/noite/04.mp3`,
-    `${AUDIO_BASE_URL}/musicas/noite/05.mp3`,
-    `${AUDIO_BASE_URL}/musicas/noite/06.mp3`,
-    `${AUDIO_BASE_URL}/musicas/noite/07.mp3`,
-    `${AUDIO_BASE_URL}/musicas/noite/08.mp3`,
-    `${AUDIO_BASE_URL}/musicas/noite/09.mp3`,
-    `${AUDIO_BASE_URL}/musicas/manha/10.mp3`,
-    `${AUDIO_BASE_URL}/musicas/manha/11.mp3`
+    "assets/musicas/noite/01.mp3",
+    "assets/musicas/noite/02.mp3",
+    "assets/musicas/noite/03.mp3",
+    "assets/musicas/noite/04.mp3",
+    "assets/musicas/noite/05.mp3",
+    "assets/musicas/noite/06.mp3",
+    "assets/musicas/noite/07.mp3",
+    "assets/musicas/noite/08.mp3",
+    "assets/musicas/noite/09.mp3",
+    "assets/musicas/manha/10.mp3"
   ]
 };
 
