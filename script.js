@@ -340,18 +340,6 @@ function preloadAllDurations() {
 function getLiveBroadcastState(nowMs = Date.now()) {
   const nowDate = new Date(nowMs);
   const period = getTimePeriod(nowDate);
-  const tracks = PLAYLISTS[period] || [];
-
-  if (tracks.length === 0) {
-    return {
-      period,
-      trackSrc: "",
-      offsetSec: 0,
-      isAd: false,
-      isJingle: false
-    };
-  }
-
   const periodStartMs = getPeriodStartMs(nowDate);
   const elapsedInPeriodSec = Math.max(0, (nowMs - periodStartMs) / 1000);
   let cursorSec = 0;
@@ -369,6 +357,17 @@ function getLiveBroadcastState(nowMs = Date.now()) {
       };
     }
     cursorSec += jingleDur;
+  }
+
+  const tracks = PLAYLISTS[period] || [];
+  if (tracks.length === 0) {
+    return {
+      period,
+      trackSrc: "",
+      offsetSec: 0,
+      isAd: false,
+      isJingle: false
+    };
   }
 
   const epochSecBeforePeriod = Math.max(0, (periodStartMs - STATION_EPOCH_MS) / 1000);
@@ -492,24 +491,6 @@ function seekMusicToOffset(offsetSec) {
   return true;
 }
 
-function playMusicSafely(src, token) {
-  if (!autoplayOrPlayingCheck()) return;
-
-  const playPromise = musicAudio.play();
-  if (playPromise && typeof playPromise.catch === "function") {
-    playPromise.catch((err) => {
-      if (token !== musicLoadToken || (err && err.name === "AbortError")) {
-        return;
-      }
-      console.warn("Não foi possível reproduzir o áudio:", src, err);
-    });
-  }
-}
-
-function autoplayOrPlayingCheck() {
-  return Boolean(isPlaying && currentTrackSrc && !musicAudio.paused);
-}
-
 function triggerMusicPlay(src, token) {
   if (!isPlaying || !currentTrackSrc || token !== musicLoadToken) return;
   if (!musicAudio.paused) return;
@@ -549,6 +530,10 @@ function loadTrack(src, startOffsetSec = 0, autoplay = false, options = {}) {
 
   if (sameSrcAlreadyLoaded) {
     initialSeekDoneForCurrentTrack = seekMusicToOffset(startOffsetSec);
+    if (!initialSeekDoneForCurrentTrack) {
+      musicAudio.currentTime = Math.max(0, startOffsetSec);
+      initialSeekDoneForCurrentTrack = true;
+    }
     updateAudioMix();
     if (autoplay && isPlaying) {
       triggerMusicPlay(src, token);
@@ -568,6 +553,9 @@ function loadTrack(src, startOffsetSec = 0, autoplay = false, options = {}) {
 
 function syncToLiveClock(forceSeek = false) {
   const live = getLiveBroadcastState(Date.now());
+  const periodChanged = live.period !== currentPeriod;
+  const enteredJingle = live.isJingle && !isPlayingJingle;
+
   currentPeriod = live.period;
   applyPeriodTheme(live.period);
 
@@ -577,7 +565,11 @@ function syncToLiveClock(forceSeek = false) {
     return;
   }
 
-  const sameTrack = live.trackSrc === currentTrackSrc && Boolean(musicAudio.getAttribute("src"));
+  const sameTrack =
+    live.trackSrc === currentTrackSrc &&
+    Boolean(musicAudio.getAttribute("src")) &&
+    !periodChanged &&
+    !enteredJingle;
 
   if (sameTrack) {
     isPlayingAd = live.isAd;
@@ -592,6 +584,7 @@ function syncToLiveClock(forceSeek = false) {
       triggerMusicPlay(live.trackSrc, musicLoadToken);
     }
   } else {
+    initialSeekDoneForCurrentTrack = false;
     loadTrack(live.trackSrc, live.offsetSec, isPlaying, {
       isAd: live.isAd,
       isJingle: live.isJingle
@@ -665,6 +658,9 @@ musicAudio.addEventListener("loadedmetadata", () => {
     const live = getLiveBroadcastState(Date.now());
     if (live.trackSrc === currentTrackSrc) {
       seekMusicToOffset(live.offsetSec);
+      if (isPlaying && musicAudio.paused) {
+        triggerMusicPlay(currentTrackSrc, musicLoadToken);
+      }
     } else {
       syncToLiveClock(true);
     }
@@ -734,6 +730,8 @@ function stopRadio() {
   radioLoopAudio.pause();
   musicAudio.pause();
   isPlaying = false;
+  isPlayingJingle = false;
+  isPlayingAd = false;
   initialSeekDoneForCurrentTrack = false;
   btnPower.textContent = "▶ SINTONIZAR";
   btnPower.classList.remove("playing");
