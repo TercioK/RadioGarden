@@ -67,7 +67,10 @@ const PLAYLISTS = {
     "assets/musicas/noite/07.mp3",
     "assets/musicas/noite/08.mp3",
     "assets/musicas/noite/09.mp3",
-    "assets/musicas/manha/10.mp3"
+    "assets/musicas/manha/10.mp3",
+    "assets/musicas/manha/11.mp3",
+    "assets/musicas/tarde/natal_01.mp3",
+    "assets/musicas/tarde/natal_02.mp3"
   ]
 };
 

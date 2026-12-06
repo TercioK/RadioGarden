@@ -497,3 +497,17 @@ body {
   pointer-events: none;
   transition: color 0.6s ease;
 }
+
+/* Onde fica o fundo de neve para o site - Depois remove apos Dezembro */
+.radio-snow-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/video/snowLoop.gif");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.35;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 1;
+}
